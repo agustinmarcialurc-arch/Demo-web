@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corpus Gym | Ushuaia</title>
+    <meta name="description" content="Corpus Gym — Musculación, Funcional y Rutinas Personalizadas en Ushuaia, Tierra del Fuego.">
+    <style>
+        /* ── VARIABLES ── */
+        :root {
+            --y:       #FFE600;
+            --y2:      #E6CF00;
+            --y-glow:  rgba(255,230,0,0.15);
+            --y-bord:  rgba(255,230,0,0.22);
+            --bg:      #080808;
+            --card:    #111111;
+            --sec:     #0D0D0D;
+            --white:   #FFFFFF;
+            --muted:   #888888;
+            --muted2:  #555555;
+            --rad:     14px;
+        }
+
+        /* ── RESET ── */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { display:block; max-width:100%; }
+        a   { color:inherit; }
+
+        /* ─────────────────────────────────────────────
+           NAVBAR
+        ───────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+            height: 70px;
+            background: rgba(8,8,8,.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--y-bord);
+            transition: background .35s, border-color .35s;
+        }
+
+        /* Logo SVG */
+        .logo { display:flex; align-items:center; text-decoration:none; flex-shrink:0; }
+        .logo svg { height:46px; width:auto; }
+
+        /* Links escritorio */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .78rem;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            transition: color .25s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links .cta {
+            background: var(--y);
+            color: #000 !important;
+            font-weight: 800;
+            padding: .55rem 1.45rem;
+            border-radius: 50px;
+            transition: opacity .25s;
+        }
+        .nav-links .cta:hover { opacity:.85; }
+
+        /* Hamburger */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 40px; height: 40px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .burger span {
+            display: block;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all .3s;
+        }
+        .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .burger.open span:nth-child(2) { opacity: 0; }
+        .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Menú mobile */
+        .mob-menu {
+            display: none;
+            position: fixed;
+            inset: 70px 0 0 0;
+            z-index: 998;
+            background: rgba(8,8,8,.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        .mob-menu.open { display:flex; }
+        .mob-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            transition: color .25s;
+        }
+        .mob-menu a:hover { color: var(--y); }
+        .mob-menu .mcta {
+            background: var(--y);
+            color: #000 !important;
+            padding: .85rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        /* ─────────────────────────────────────────────
+           HERO — parallax de imagen
+        ───────────────────────────────────────────── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 3rem 5.5rem;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: -15% 0;
+            background: url('assets/hero.png') center 40% / cover no-repeat;
+            filter: brightness(.38) contrast(1.1) saturate(.88);
+            will-change: transform;
+        }
+        .hero-ov {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(105deg, rgba(8,8,8,.92) 0%, rgba(8,8,8,.55) 48%, rgba(8,8,8,.12) 100%),
+                linear-gradient(to top,  rgba(8,8,8,.75) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 660px;
+            will-change: opacity, transform;
+        }
+        .tag {
+            display: inline-block;
+            color: var(--y);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .38em;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6.8vw, 5.8rem);
+            font-weight: 900;
+            letter-spacing: -.03em;
+            line-height: .95;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 .hl { color: var(--y); }
+        .hero p {
+            color: var(--muted);
+            font-size: clamp(.9rem, 1.5vw, 1.05rem);
+            line-height: 1.78;
+            max-width: 440px;
+            margin-bottom: 2.5rem;
+        }
+        .hero-btns { display:flex; gap:.9rem; flex-wrap:wrap; }
+
+        .btn-p {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            background: var(--y);
+            color: #000;
+            padding: .95rem 2.3rem;
+            border-radius: 50px;
+            font-size: .82rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity .25s, transform .25s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-p:hover { opacity:.85; transform:translateY(-2px); }
+
+        .btn-o {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            background: transparent;
+            color: var(--white);
+            padding: .95rem 2.3rem;
+            border-radius: 50px;
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1.5px solid rgba(255,255,255,.22);
+            cursor: pointer;
+            transition: border-color .3s, color .3s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-o:hover { border-color:var(--y); color:var(--y); }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.5rem; right: 3rem;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            color: var(--muted2);
+            font-size: .6rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+        .scroll-hint .bar {
+            width: 1px; height: 50px;
+            background: linear-gradient(to bottom, var(--y), transparent);
+            animation: bar 2.2s ease-in-out infinite;
+        }
+        @keyframes bar {
+            0%   { opacity:0; transform:scaleY(0); transform-origin:top; }
+            50%  { opacity:1; transform:scaleY(1); }
+            100% { opacity:0; transform:scaleY(1); transform-origin:bottom; }
+        }
+
+        /* ─────────────────────────────────────────────
+           SECCIONES BASE
+        ───────────────────────────────────────────── */
+        section { padding: 6rem 3rem; }
+        .container { max-width:1160px; margin:0 auto; }
+
+        .lbl {
+            display: block;
+            color: var(--y);
+            font-size: .67rem;
+            font-weight: 700;
+            letter-spacing: .38em;
+            text-transform: uppercase;
+            margin-bottom: .9rem;
+        }
+        .ttl {
+            font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -.025em;
+            line-height: .97;
+        }
+
+        /* ─────────────────────────────────────────────
+           ABOUT
+        ───────────────────────────────────────────── */
+        #about { background: var(--sec); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+        .about-desc { color:var(--muted); line-height:1.82; margin-top:1.4rem; font-size:.97rem; }
+
+        .stats { display:flex; gap:2.2rem; margin-top:2.6rem; flex-wrap:wrap; }
+        .stat .n  { font-size:2.7rem; font-weight:900; line-height:1; }
+        .stat .stars { color:var(--y); font-size:.82rem; }
+        .stat .sl { color:var(--muted); font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; margin-top:.25rem; }
+
+        .btn-oy {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            color: var(--y);
+            border: 1.5px solid var(--y);
+            padding: .82rem 1.9rem;
+            border-radius: 50px;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: background .3s, color .3s;
+        }
+        .btn-oy:hover { background:var(--y); color:#000; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: .85rem;
+            height: 490px;
+            border-radius: var(--rad);
+            overflow: hidden;
+        }
+        .gallery img {
+            width:100%; height:100%;
+            object-fit: cover;
+            border-radius: calc(var(--rad) - 2px);
+            filter: brightness(.78) contrast(1.2) saturate(.75);
+            transition: filter .5s, transform .5s;
+        }
+        .gallery img:hover {
+            filter: brightness(.95) contrast(1.1) saturate(1);
+            transform: scale(1.03);
+            z-index: 1;
+            position: relative;
+        }
+        .gallery .tall { grid-row: span 2; }
+
+        /* ─────────────────────────────────────────────
+           PROGRAMAS
+        ───────────────────────────────────────────── */
+        #programas { background: var(--bg); }
+
+        .prog-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2.8rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .prog-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 1.1rem;
+        }
+        .prog-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.05);
+            border-radius: var(--rad);
+            padding: 1.8rem 1.5rem;
+            transition: border-color .35s, transform .35s;
+            position: relative;
+            overflow: hidden;
+        }
+        .prog-card:not(.feat):hover { border-color:rgba(255,230,0,.4); transform:translateY(-7px); }
+        .prog-card.feat { background:var(--y); border-color:var(--y); }
+        .prog-card.feat * { color:#000 !important; }
+
+        .prog-icon { font-size:1.9rem; margin-bottom:1.3rem; }
+        .prog-card h3 { font-size:.8rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; margin-bottom:.7rem; }
+        .prog-card p  { color:var(--muted); font-size:.82rem; line-height:1.65; margin-bottom:1.5rem; }
+        .prog-link { color:var(--y); font-size:.73rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; }
+        .prog-card.feat .prog-link { color:#000; }
+        .prog-bg {
+            position: absolute;
+            right:0; bottom:0;
+            width:50%; height:70%;
+            object-fit:cover; object-position:center top;
+            opacity:.2; pointer-events:none;
+            border-radius:var(--rad) 0 var(--rad) 0;
+            filter:brightness(.85) contrast(1.1) saturate(.6);
+        }
+
+        /* ─────────────────────────────────────────────
+           HORARIOS
+        ───────────────────────────────────────────── */
+        #horarios { background: var(--sec); }
+
+        .sched-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 1.1rem;
+            margin-top: 2.8rem;
+        }
+        .sched-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.05);
+            border-radius: var(--rad);
+            padding: 1.8rem;
+            transition: border-color .3s;
+        }
+        .sched-card:hover { border-color:var(--y-bord); }
+        .sched-day { color:var(--y); font-size:.67rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; margin-bottom:.9rem; }
+        .sched-time { font-size:1.85rem; font-weight:900; letter-spacing:-.025em; line-height:1.2; margin-bottom:.35rem; }
+        .sched-desc { color:var(--muted); font-size:.8rem; }
+
+        /* ─────────────────────────────────────────────
+           FORMULARIO DE INSCRIPCIÓN
+        ───────────────────────────────────────────── */
+        #inscripcion { background: var(--bg); }
+
+        .form-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 4.5rem;
+            align-items: start;
+        }
+
+        .form-aside .aside-desc {
+            color: var(--muted);
+            font-size: .97rem;
+            line-height: 1.8;
+            margin-top: 1.4rem;
+        }
+
+        .form-aside .aside-items {
+            list-style: none;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+        }
+
+        .form-aside .aside-items li {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            font-size: .88rem;
+            color: var(--muted);
+        }
+
+        .form-aside .aside-items li .ic {
+            width: 34px; height: 34px;
+            background: var(--y-glow);
+            border: 1px solid var(--y-bord);
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Tarjeta del form */
+        .form-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 18px;
+            padding: 2.5rem;
+        }
+
+        .form-card h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
+            color: var(--white);
+        }
+
+        .form-card h3 span { color: var(--y); }
+
+        /* Grupos de inputs */
+        .f-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .f-group { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+        .f-group:last-child { margin-bottom:0; }
+
+        .f-label {
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .f-input {
+            width: 100%;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 10px;
+            padding: .82rem 1rem;
+            color: var(--white);
+            font-size: .9rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color .25s, background .25s;
+        }
+
+        .f-input:focus { border-color: var(--y); background: rgba(255,230,0,.04); }
+        .f-input::placeholder { color: var(--muted2); }
+
+        /* Select */
+        .f-input option { background: #1a1a1a; color: var(--white); }
+
+        /* Textarea */
+        textarea.f-input { resize:vertical; min-height:90px; }
+
+        /* Checkboxes de objetivos */
+        .check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .55rem;
+            margin-bottom: 1rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            cursor: pointer;
+            padding: .65rem .85rem;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 9px;
+            transition: border-color .25s, background .25s;
+            user-select: none;
+        }
+
+        .check-item:hover { border-color: var(--y-bord); }
+
+        .check-item input[type="checkbox"] { display:none; }
+
+        .check-item input[type="checkbox"]:checked ~ .check-item { border-color:var(--y); }
+
+        .check-box {
+            width: 18px; height: 18px;
+            border: 1.5px solid rgba(255,255,255,.2);
+            border-radius: 5px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            transition: background .2s, border-color .2s;
+        }
+
+        .check-item input[type="checkbox"]:checked + .check-box {
+            background: var(--y);
+            border-color: var(--y);
+        }
+
+        .check-box::after {
+            content: '';
+            width: 5px; height: 9px;
+            border: 2px solid #000;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translateY(-1px);
+            display: none;
+        }
+
+        .check-item input[type="checkbox"]:checked + .check-box::after { display:block; }
+
+        /* ¿Cómo está wrapeado? label tiene el input primero y luego el box */
+        .check-item label {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .check-txt { font-size:.82rem; color:var(--muted); }
+
+        /* Radio turno / plan */
+        .radio-row {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            cursor: pointer;
+            padding: .6rem 1rem;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50px;
+            transition: border-color .25s, background .25s;
+            user-select: none;
+        }
+
+        .radio-item:has(input:checked) {
+            border-color: var(--y);
+            background: var(--y-glow);
+        }
+
+        .radio-item input[type="radio"] { display:none; }
+
+        .radio-dot {
+            width: 14px; height: 14px;
+            border: 1.5px solid var(--muted2);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: border-color .2s;
+        }
+
+        .radio-dot::after {
+            content: '';
+            width: 7px; height: 7px;
+            background: var(--y);
+            border-radius: 50%;
+            display: none;
+        }
+
+        .radio-item:has(input:checked) .radio-dot {
+            border-color: var(--y);
+        }
+
+        .radio-item:has(input:checked) .radio-dot::after { display:block; }
+
+        .radio-txt { font-size:.8rem; color:var(--muted); }
+
+        /* Botón submit */
+        .btn-submit {
+            width: 100%;
+            background: var(--y);
+            color: #000;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: .88rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .6rem;
+            transition: opacity .25s, transform .25s;
+        }
+        .btn-submit:hover { opacity:.86; transform:translateY(-1px); }
+        .btn-submit:active { transform:translateY(0); }
+
+        /* Mensaje de éxito */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        .form-success .icon { font-size: 3rem; margin-bottom: 1rem; }
+        .form-success h4 { font-size:1.2rem; font-weight:800; margin-bottom:.5rem; color:var(--y); }
+        .form-success p { color:var(--muted); font-size:.9rem; }
+
+        /* Error en campo */
+        .f-input.error { border-color:#ff4444; }
+        .err-msg { color:#ff4444; font-size:.7rem; margin-top:.25rem; display:none; }
+        .f-group.has-error .err-msg { display:block; }
+        .f-group.has-error .f-input { border-color:#ff4444; }
+
+        /* ─────────────────────────────────────────────
+           PRECIOS
+        ───────────────────────────────────────────── */
+        #precios { background: var(--sec); }
+
+        .price-hd { text-align:center; margin-bottom:3.2rem; }
+        .price-hd p { color:var(--muted); margin-top:.9rem; font-size:.87rem; }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 1.3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .price-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 16px;
+            padding: 2.3rem 1.9rem;
+            transition: border-color .35s, transform .35s;
+            position: relative;
+        }
+        .price-card:not(.hot):hover { border-color:rgba(255,230,0,.4); transform:translateY(-6px); }
+        .price-card.hot { background:var(--y); border-color:var(--y); transform:scale(1.04); }
+        .price-card.hot * { color:#000 !important; }
+
+        .badge {
+            position:absolute; top:1.1rem; right:1.1rem;
+            background:#000; color:var(--y) !important;
+            font-size:.58rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+            padding:.26rem .78rem; border-radius:50px;
+        }
+        .plan-name { font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; }
+        .plan-sub  { font-size:.82rem; color:var(--muted); }
+
+        .plan-btn {
+            display:block; text-align:center;
+            background:#000; color:var(--y) !important;
+            padding:.82rem; border-radius:50px;
+            font-weight:800; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
+            margin-top:1.5rem; transition:opacity .25s;
+        }
+        .plan-btn:hover { opacity:.82; }
+        .price-card:not(.hot) .plan-btn { background:var(--y); color:#000 !important; }
+
+        .perks { list-style:none; margin-top:1.5rem; }
+        .perks li {
+            font-size:.82rem; color:var(--muted);
+            padding:.38rem 0;
+            display:flex; align-items:center; gap:.5rem;
+        }
+        .perks li::before { content:'✓'; color:var(--y); font-weight:800; font-size:.68rem; flex-shrink:0; }
+        .price-card.hot .perks li { color:rgba(0,0,0,.65) !important; }
+        .price-card.hot .perks li::before { color:#000 !important; }
+
+        /* ─────────────────────────────────────────────
+           CONTACTO CTA
+        ───────────────────────────────────────────── */
+        #contacto { background: var(--bg); text-align:center; }
+
+        #contacto .ttl { max-width:520px; margin:.8rem auto 0; }
+        .contact-sub {
+            color:var(--muted); max-width:440px;
+            margin:1.2rem auto 2.6rem;
+            line-height:1.8; font-size:.95rem;
+        }
+        .contact-btns { display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; }
+
+        .btn-wa {
+            display:inline-flex; align-items:center; gap:.6rem;
+            background:#25D366; color:#fff;
+            padding:.95rem 2.3rem; border-radius:50px;
+            font-size:.84rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-decoration:none;
+            transition:background .3s, transform .25s;
+            -webkit-tap-highlight-color:transparent;
+        }
+        .btn-wa:hover { background:#1ebd5a; transform:translateY(-2px); }
+
+        /* ─────────────────────────────────────────────
+           FOOTER
+        ───────────────────────────────────────────── */
+        footer {
+            background: #050505;
+            border-top: 1px solid rgba(255,255,255,.04);
+            padding: 2.8rem 3rem;
+        }
+        .footer-in {
+            max-width:1160px; margin:0 auto;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;
+        }
+        .foot-links { display:flex; gap:1.8rem; flex-wrap:wrap; }
+        .foot-links a { color:var(--muted); text-decoration:none; font-size:.77rem; transition:color .25s; }
+        .foot-links a:hover { color:var(--y); }
+        .foot-copy { color:var(--muted2); font-size:.7rem; }
+
+        /* ─────────────────────────────────────────────
+           BOTÓN FLOTANTE WHATSAPP
+        ───────────────────────────────────────────── */
+        .wa-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9000;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,211,102,.45);
+            text-decoration: none;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .wa-float:hover {
+            transform: scale(1.12);
+            box-shadow: 0 6px 28px rgba(37,211,102,.6);
+        }
+        .wa-float svg { width:30px; height:30px; }
+
+        /* Pulso */
+        .wa-float::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(37,211,102,.5);
+            animation: pulse 2.4s ease-out infinite;
+        }
+        @keyframes pulse {
+            0%   { opacity:1; transform:scale(1); }
+            70%  { opacity:0; transform:scale(1.4); }
+            100% { opacity:0; transform:scale(1.4); }
+        }
+
+        /* Tooltip */
+        .wa-float .tip {
+            position: absolute;
+            right: calc(100% + 12px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.1);
+            color: var(--white);
+            font-size: .75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: .45rem .85rem;
+            border-radius: 8px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .25s;
+        }
+        .wa-float:hover .tip { opacity:1; }
+        .wa-float .tip::after {
+            content:'';
+            position:absolute; left:100%; top:50%;
+            transform:translateY(-50%);
+            border:6px solid transparent;
+            border-left-color:var(--card);
+        }
+
+        /* ─────────────────────────────────────────────
+           SCROLL REVEAL
+        ───────────────────────────────────────────── */
+        .fade {
+            opacity:0; transform:translateY(36px);
+            transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+        }
+        .fade-l {
+            opacity:0; transform:translateX(-44px);
+            transition:opacity .82s cubic-bezier(.16,1,.3,1), transform .82s cubic-bezier(.16,1,.3,1);
+        }
+        .fade-r {
+            opacity:0; transform:translateX(44px);
+            transition:opacity .82s cubic-bezier(.16,1,.3,1), transform .82s cubic-bezier(.16,1,.3,1);
+        }
+        .fade.on, .fade-l.on, .fade-r.on { opacity:1; transform:translate(0); }
+
+        /* ─────────────────────────────────────────────
+           RESPONSIVE
+        ───────────────────────────────────────────── */
+        @media (max-width:1024px) {
+            .prog-grid      { grid-template-columns:repeat(2,1fr); }
+            .about-grid     { grid-template-columns:1fr; gap:3rem; }
+            .gallery        { height:360px; }
+            .form-wrap      { grid-template-columns:1fr; gap:3rem; }
+        }
+
+        @media (max-width:768px) {
+            nav             { padding:0 1.4rem; }
+            .nav-links      { display:none; }
+            .burger         { display:flex; }
+
+            .hero           { padding:0 1.4rem 4rem; min-height:100svh; align-items:flex-end; }
+            .hero h1        { font-size:clamp(2.2rem,10vw,3rem); }
+            .hero p         { font-size:.9rem; max-width:100%; }
+            .hero-btns      { flex-direction:column; align-items:flex-start; gap:.75rem; }
+            .btn-p, .btn-o  { width:100%; justify-content:center; }
+            .scroll-hint    { display:none; }
+
+            section         { padding:4rem 1.4rem; }
+
+            .about-grid     { grid-template-columns:1fr; gap:2.5rem; }
+            .gallery        { grid-template-columns:1fr 1fr; grid-template-rows:auto; height:280px; }
+            .gallery .tall  { grid-row:span 1; }
+            .stats          { gap:1.5rem; }
+            .stat .n        { font-size:2.2rem; }
+
+            .prog-grid      { grid-template-columns:1fr; gap:1rem; }
+            .prog-head      { flex-direction:column; align-items:flex-start; }
+
+            .sched-grid     { grid-template-columns:1fr; gap:.9rem; }
+
+            .form-wrap      { grid-template-columns:1fr; gap:2.5rem; }
+            .f-row          { grid-template-columns:1fr; }
+            .check-grid     { grid-template-columns:1fr; }
+            .radio-row      { flex-direction:column; gap:.6rem; }
+
+            .price-grid     { grid-template-columns:1fr; gap:1rem; }
+            .price-card.hot { transform:none; }
+
+            footer          { padding:2rem 1.4rem; }
+            .footer-in      { flex-direction:column; align-items:flex-start; gap:1.2rem; }
+
+            .wa-float       { width:52px; height:52px; bottom:20px; right:20px; }
+            .wa-float svg   { width:26px; height:26px; }
+            .wa-float .tip  { display:none; }
+        }
+
+        @media (max-width:380px) {
+            .hero h1  { font-size:2rem; }
+            .ttl      { font-size:1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav id="nav">
+
+    <!-- LOGO SVG -->
+    <a href="#inicio" class="logo" aria-label="Corpus Gym — inicio">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 54" fill="none" role="img" aria-label="Corpus Gym logo">
+            <!-- Barra de mancuerna izquierda -->
+            <rect x="2"  y="23" width="8"  height="22" rx="3" fill="#FFE600"/>
+            <rect x="10" y="30" width="30" height="8"  rx="3" fill="#FFE600"/>
+            <rect x="40" y="23" width="8"  height="22" rx="3" fill="#FFE600"/>
+            <!-- Texto CORPUS -->
+            <text x="58" y="36"
+                  font-family="'Arial Black','Impact',Arial,sans-serif"
+                  font-weight="900" font-size="26"
+                  fill="white" letter-spacing="-0.5">CORPUS</text>
+            <!-- Texto GYM -->
+            <text x="60" y="52"
+                  font-family="'Arial Black','Impact',Arial,sans-serif"
+                  font-weight="900" font-size="14"
+                  fill="#FFE600" letter-spacing="7">GYM</text>
+        </svg>
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#programas">Programas</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#inscripcion">Inscribirse</a></li>
+        <li><a href="#contacto" class="cta">Contacto</a></li>
+    </ul>
+
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- Menú mobile -->
+<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Menú de navegación">
+    <a href="#about">Nosotros</a>
+    <a href="#programas">Programas</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#precios">Precios</a>
+    <a href="#inscripcion">Inscribirse</a>
+    <a href="#contacto" class="mcta">Contacto</a>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HERO — Parallax
+═══════════════════════════════════════ -->
+<section class="hero" id="inicio">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content" id="heroContent">
+        <span class="tag">Ushuaia · Tierra del Fuego</span>
+        <h1>
+            Construido<br>
+            para los que<br>
+            <span class="hl">nunca se rinden</span>
+        </h1>
+        <p>No es solo un gimnasio. Es donde la disciplina se encuentra con la ambición y cada repetición te acerca a la mejor versión de vos mismo.</p>
+        <div class="hero-btns">
+            <a href="#inscripcion" class="btn-p">Inscribirme ahora →</a>
+            <a href="#programas"   class="btn-o">Ver programas</a>
+        </div>
+    </div>
+    <div class="scroll-hint"><span>Scroll</span><div class="bar"></div></div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════ -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="fade-l">
+                <span class="lbl">Sobre Nosotros</span>
+                <h2 class="ttl">Donde la constancia<br>crea el cambio</h2>
+                <p class="about-desc">Somos más que un gimnasio — somos un espacio construido para el progreso. Desde principiantes hasta atletas avanzados, nuestro entorno y equipo están pensados para ayudarte a superar tus límites.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stars">★★★★★</div>
+                        <div class="n">4.8</div>
+                        <div class="sl">Satisfacción</div>
+                    </div>
+                    <div class="stat">
+                        <div class="n">+3</div>
+                        <div class="sl">Años activos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="n">+100</div>
+                        <div class="sl">Miembros</div>
+                    </div>
+                </div>
+                <a href="#inscripcion" class="btn-oy">Comenzar ahora →</a>
+            </div>
+            <div class="gallery fade-r">
+                <img src="assets/foto1.jpg" alt="Corpus Gym — sala de musculación" class="tall" loading="lazy">
+                <img src="assets/foto2.jpg" alt="Corpus Gym — equipamiento"        loading="lazy">
+                <img src="assets/foto3.jpg" alt="Corpus Gym — instalaciones"       loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PROGRAMAS
+═══════════════════════════════════════ -->
+<section id="programas">
+    <div class="container">
+        <div class="prog-head">
+            <div class="fade">
+                <span class="lbl">Nuestros Programas</span>
+                <h2 class="ttl">Diseñados para<br>cada nivel</h2>
+            </div>
+        </div>
+        <div class="prog-grid">
+            <div class="prog-card fade" style="transition-delay:.05s">
+                <div class="prog-icon">🏋️</div>
+                <h3>Musculación Libre</h3>
+                <p>Fuerza e hipertrofia con equipamiento profesional. Pesas libres, barras y mancuernas de todos los pesos.</p>
+                <a href="#inscripcion" class="prog-link">Inscribirme →</a>
+            </div>
+            <div class="prog-card feat fade" style="transition-delay:.1s">
+                <div class="prog-icon">⚡</div>
+                <h3>Funcional</h3>
+                <p>Movimientos de alta intensidad que mejoran tu rendimiento real dentro y fuera del gym.</p>
+                <a href="#inscripcion" class="prog-link">Inscribirme →</a>
+                <img src="assets/foto2.jpg" alt="" class="prog-bg" aria-hidden="true">
+            </div>
+            <div class="prog-card fade" style="transition-delay:.15s">
+                <div class="prog-icon">💪</div>
+                <h3>Rutinas Personalizadas</h3>
+                <p>Planes diseñados para tus objetivos, nivel físico y disponibilidad de tiempo.</p>
+                <a href="#inscripcion" class="prog-link">Inscribirme →</a>
+            </div>
+            <div class="prog-card fade" style="transition-delay:.2s">
+                <div class="prog-icon">🔥</div>
+                <h3>Aeróbico</h3>
+                <p>Sesiones cardiovasculares para mejorar resistencia, quemar calorías y ganar vitalidad.</p>
+                <a href="#inscripcion" class="prog-link">Inscribirme →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     HORARIOS
+═══════════════════════════════════════ -->
+<section id="horarios">
+    <div class="container">
+        <div class="fade">
+            <span class="lbl">Horarios de Atención</span>
+            <h2 class="ttl">Siempre disponibles<br>para entrenarte</h2>
+        </div>
+        <div class="sched-grid">
+            <div class="sched-card fade" style="transition-delay:.05s">
+                <div class="sched-day">Lunes — Viernes</div>
+                <div class="sched-time">07:00 — 11:00</div>
+                <div class="sched-desc">Turno mañana</div>
+            </div>
+            <div class="sched-card fade" style="transition-delay:.1s">
+                <div class="sched-day">Lunes — Viernes</div>
+                <div class="sched-time">15:00 — 22:00</div>
+                <div class="sched-desc">Turno tarde / noche</div>
+            </div>
+            <div class="sched-card fade" style="transition-delay:.15s">
+                <div class="sched-day">Sábados</div>
+                <div class="sched-time">14:00 — 17:00</div>
+                <div class="sched-desc">Fin de semana</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FORMULARIO DE INSCRIPCIÓN
+═══════════════════════════════════════ -->
+<section id="inscripcion">
+    <div class="container">
+        <div class="form-wrap">
+
+            <!-- Aside izquierdo -->
+            <div class="form-aside fade-l">
+                <span class="lbl">Unite al Gym</span>
+                <h2 class="ttl">Tu transformación<br>empieza <span style="color:var(--y)">hoy</span></h2>
+                <p class="aside-desc">Completá el formulario con tus datos y objetivos. Te vamos a contactar por WhatsApp para coordinar tu primera visita.</p>
+
+                <ul class="aside-items">
+                    <li>
+                        <span class="ic">💬</span>
+                        Respuesta en menos de 24 hs
+                    </li>
+                    <li>
+                        <span class="ic">🎯</span>
+                        Rutina personalizada de bienvenida
+                    </li>
+                    <li>
+                        <span class="ic">📍</span>
+                        Islas del Atlántico Sur 1764, Ushuaia
+                    </li>
+                    <li>
+                        <span class="ic">📞</span>
+                        WhatsApp: +54 9 2901 654494
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Formulario -->
+            <div class="fade-r">
+                <div class="form-card">
+                    <h3>Quiero <span>inscribirme</span></h3>
+
+                    <form id="regForm" novalidate>
+
+                        <!-- Nombre y Apellido -->
+                        <div class="f-row">
+                            <div class="f-group" id="grp-nombre">
+                                <span class="f-label">Nombre *</span>
+                                <input class="f-input" type="text" id="f-nombre"
+                                       placeholder="Tu nombre" autocomplete="given-name">
+                                <span class="err-msg">Ingresá tu nombre</span>
+                            </div>
+                            <div class="f-group" id="grp-apellido">
+                                <span class="f-label">Apellido *</span>
+                                <input class="f-input" type="text" id="f-apellido"
+                                       placeholder="Tu apellido" autocomplete="family-name">
+                                <span class="err-msg">Ingresá tu apellido</span>
+                            </div>
+                        </div>
+
+                        <!-- Teléfono y Email -->
+                        <div class="f-row">
+                            <div class="f-group" id="grp-tel">
+                                <span class="f-label">Teléfono *</span>
+                                <input class="f-input" type="tel" id="f-tel"
+                                       placeholder="Ej: 2901-654321" autocomplete="tel">
+                                <span class="err-msg">Ingresá tu teléfono</span>
+                            </div>
+                            <div class="f-group">
+                                <span class="f-label">Email (opcional)</span>
+                                <input class="f-input" type="email" id="f-email"
+                                       placeholder="tu@email.com" autocomplete="email">
+                            </div>
+                        </div>
+
+                        <!-- Objetivos -->
+                        <div class="f-group">
+                            <span class="f-label">¿Cuál es tu objetivo? (podés elegir varios)</span>
+                            <div class="check-grid" id="objetivos">
+                                <label class="check-item">
+                                    <input type="checkbox" value="Ganar músculo">
+                                    <span class="check-box"></span>
+                                    <span class="check-txt">💪 Ganar músculo</span>
+                                </label>
+                                <label class="check-item">
+                                    <input type="checkbox" value="Perder grasa">
+                                    <span class="check-box"></span>
+                                    <span class="check-txt">🔥 Perder grasa</span>
+                                </label>
+                                <label class="check-item">
+                                    <input type="checkbox" value="Mejorar resistencia">
+                                    <span class="check-box"></span>
+                                    <span class="check-txt">⚡ Mejorar resistencia</span>
+                                </label>
+                                <label class="check-item">
+                                    <input type="checkbox" value="Entrenamiento funcional">
+                                    <span class="check-box"></span>
+                                    <span class="check-txt">🎯 Funcional</span>
+                                </label>
+                                <label class="check-item">
+                                    <input type="checkbox" value="Rutina personalizada">
+                                    <span class="check-box"></span>
+                                    <span class="check-txt">📋 Rutina personalizada</span>
+                                </label>
+                                <label class="check-item">
+                                    <input type="checkbox" value="Aeróbico / Cardio">
+                                    <span class="check-box"></span>
+                                    <span class="check-txt">🏃 Aeróbico / Cardio</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Plan de interés -->
+                        <div class="f-group">
+                            <span class="f-label">Plan de interés</span>
+                            <div class="radio-row">
+                                <label class="radio-item">
+                                    <input type="radio" name="plan" value="Plan Individual" checked>
+                                    <span class="radio-dot"></span>
+                                    <span class="radio-txt">Individual</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="plan" value="Plan con Amigo">
+                                    <span class="radio-dot"></span>
+                                    <span class="radio-txt">Con Amigo</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="plan" value="Plan x3 Meses">
+                                    <span class="radio-dot"></span>
+                                    <span class="radio-txt">x3 Meses</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Turno preferido -->
+                        <div class="f-group">
+                            <span class="f-label">Turno preferido</span>
+                            <div class="radio-row">
+                                <label class="radio-item">
+                                    <input type="radio" name="turno" value="Mañana (07:00–11:00)" checked>
+                                    <span class="radio-dot"></span>
+                                    <span class="radio-txt">☀️ Mañana</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="turno" value="Tarde/Noche (15:00–22:00)">
+                                    <span class="radio-dot"></span>
+                                    <span class="radio-txt">🌙 Tarde/Noche</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="turno" value="Sábados (14:00–17:00)">
+                                    <span class="radio-dot"></span>
+                                    <span class="radio-txt">📅 Sábados</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Mensaje adicional -->
+                        <div class="f-group">
+                            <span class="f-label">Mensaje adicional (opcional)</span>
+                            <textarea class="f-input" id="f-msg"
+                                      placeholder="¿Tenés alguna consulta o información extra que quieras compartirnos?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            Enviar por WhatsApp
+                        </button>
+                    </form>
+
+                    <!-- Mensaje de éxito -->
+                    <div class="form-success" id="formSuccess">
+                        <div class="icon">🎉</div>
+                        <h4>¡Todo listo!</h4>
+                        <p>Te redirigimos a WhatsApp. Pronto te contactamos para coordinar tu primera visita.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PRECIOS
+═══════════════════════════════════════ -->
+<section id="precios">
+    <div class="container">
+        <div class="price-hd fade">
+            <span class="lbl">Planes Exclusivos</span>
+            <h2 class="ttl">Para tus objetivos<br>de fitness</h2>
+            <p>Consultá el precio actualizado por WhatsApp</p>
+        </div>
+        <div class="price-grid">
+            <div class="price-card fade" style="transition-delay:.05s">
+                <div class="plan-name">Plan Individual</div>
+                <div class="plan-sub">Acceso completo al gym</div>
+                <a href="https://wa.me/5492901654494?text=Hola!%20Quiero%20info%20del%20plan%20individual%20en%20Corpus%20Gym%20%F0%9F%92%AA"
+                   target="_blank" rel="noopener" class="plan-btn">Consultar precio →</a>
+                <ul class="perks">
+                    <li>Sala de musculación completa</li>
+                    <li>Equipamiento profesional</li>
+                    <li>Rutina de bienvenida</li>
+                    <li>Todos los horarios disponibles</li>
+                </ul>
+            </div>
+            <div class="price-card hot fade" style="transition-delay:.1s">
+                <span class="badge">Más elegido</span>
+                <div class="plan-name">Plan con Amigo</div>
+                <div class="plan-sub">Traé un amigo y ahorrá</div>
+                <a href="https://wa.me/5492901654494?text=Hola!%20Quiero%20info%20del%20plan%20con%20amigo%20en%20Corpus%20Gym%20%F0%9F%92%AA"
+                   target="_blank" rel="noopener" class="plan-btn">Consultar precio →</a>
+                <ul class="perks">
+                    <li>Todo del plan individual</li>
+                    <li>2 personas, mejor precio</li>
+                    <li>Entrenan juntos</li>
+                    <li>Motivación garantizada</li>
+                </ul>
+            </div>
+            <div class="price-card fade" style="transition-delay:.15s">
+                <div class="plan-name">Plan x3 Meses</div>
+                <div class="plan-sub">El mejor valor del gym</div>
+                <a href="https://wa.me/5492901654494?text=Hola!%20Quiero%20info%20del%20plan%20x3%20meses%20en%20Corpus%20Gym%20%F0%9F%92%AA"
+                   target="_blank" rel="noopener" class="plan-btn">Consultar precio →</a>
+                <ul class="perks">
+                    <li>Todo incluido</li>
+                    <li>3 meses de entrenamiento</li>
+                    <li>Seguimiento de progreso</li>
+                    <li>El precio más conveniente</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTACTO CTA
+═══════════════════════════════════════ -->
+<section id="contacto">
+    <div class="container">
+        <div class="fade">
+            <span class="lbl">Empezá Hoy</span>
+            <h2 class="ttl">¿Listo para<br>transformarte?</h2>
+            <p class="contact-sub">
+                Escribinos por WhatsApp y comenzá tu camino.<br>
+                <strong>Islas del Atlántico Sur 1764 · Ushuaia, Tierra del Fuego</strong>
+            </p>
+            <div class="contact-btns">
+                <a href="https://wa.me/5492901654494?text=Hola!%20Me%20quiero%20inscribir%20en%20Corpus%20Gym%20%F0%9F%92%AA"
+                   target="_blank" rel="noopener" class="btn-wa">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Escribirnos al WhatsApp
+                </a>
+                <a href="#inscripcion" class="btn-o">Formulario de inscripción</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+    <div class="footer-in">
+        <a href="#inicio" class="logo" aria-label="Corpus Gym">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 54" fill="none" style="height:38px;">
+                <rect x="2"  y="23" width="8"  height="22" rx="3" fill="#FFE600"/>
+                <rect x="10" y="30" width="30" height="8"  rx="3" fill="#FFE600"/>
+                <rect x="40" y="23" width="8"  height="22" rx="3" fill="#FFE600"/>
+                <text x="58" y="36" font-family="'Arial Black','Impact',Arial,sans-serif" font-weight="900" font-size="26" fill="white" letter-spacing="-0.5">CORPUS</text>
+                <text x="60" y="52" font-family="'Arial Black','Impact',Arial,sans-serif" font-weight="900" font-size="14" fill="#FFE600" letter-spacing="7">GYM</text>
+            </svg>
+        </a>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="#about">Nosotros</a>
+            <a href="#programas">Programas</a>
+            <a href="#horarios">Horarios</a>
+            <a href="#precios">Precios</a>
+            <a href="#inscripcion">Inscribirse</a>
+            <a href="https://wa.me/5492901654494" target="_blank" rel="noopener">WhatsApp</a>
+        </nav>
+        <p class="foot-copy">© 2025 Corpus Gym · Ushuaia, Tierra del Fuego</p>
+    </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     BOTÓN FLOTANTE WHATSAPP
+═══════════════════════════════════════ -->
+<a href="https://wa.me/5492901654494?text=Hola!%20Me%20quiero%20inscribir%20en%20Corpus%20Gym%20%F0%9F%92%AA"
+   class="wa-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contactar por WhatsApp">
+    <span class="tip">Escribirnos por WhatsApp</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+(function(){
+    'use strict';
+
+    /* ── Hamburger ── */
+    const burger  = document.getElementById('burger');
+    const mobMenu = document.getElementById('mobMenu');
+
+    function toggleMenu(force) {
+        const open = force !== undefined ? force : !burger.classList.contains('open');
+        burger.classList.toggle('open', open);
+        mobMenu.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    burger.addEventListener('click', () => toggleMenu());
+    mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+    /* ── Parallax hero ── */
+    const heroBg      = document.getElementById('heroBg');
+    const heroContent = document.getElementById('heroContent');
+    const heroSec     = document.getElementById('inicio');
+
+    function parallax() {
+        if (window.innerWidth <= 768) {
+            heroBg.style.transform      = '';
+            heroContent.style.opacity   = '';
+            heroContent.style.transform = '';
+            return;
+        }
+        const y = window.scrollY;
+        const h = heroSec.offsetHeight;
+        if (y < h * 1.3) {
+            heroBg.style.transform      = `translateY(${y * 0.3}px)`;
+            const op = Math.max(0, 1 - y / (h * 0.6));
+            heroContent.style.opacity   = op;
+            heroContent.style.transform = `translateY(${y * -0.08}px)`;
+        }
+    }
+    window.addEventListener('scroll', parallax, { passive: true });
+
+    /* ── Navbar scroll ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY > 55;
+        nav.style.background       = scrolled ? 'rgba(5,5,5,0.97)' : 'rgba(8,8,8,0.82)';
+        nav.style.borderBottomColor = scrolled ? 'rgba(255,230,0,0.28)' : 'rgba(255,230,0,0.22)';
+    }, { passive: true });
+
+    /* ── Scroll reveal ── */
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    document.querySelectorAll('.fade,.fade-l,.fade-r').forEach(el => io.observe(el));
+
+    /* ── Smooth scroll con offset ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            const t = document.querySelector(this.getAttribute('href'));
+            if (!t) return;
+            e.preventDefault();
+            const top = t.getBoundingClientRect().top + window.scrollY - 70;
+            window.scrollTo({ top, behavior: 'smooth' });
+        });
+    });
+
+    /* ── Formulario de inscripción ── */
+    const form    = document.getElementById('regForm');
+    const success = document.getElementById('formSuccess');
+
+    function validate() {
+        let ok = true;
+        [
+            { id: 'f-nombre',   grp: 'grp-nombre',   msg: 'Ingresá tu nombre'    },
+            { id: 'f-apellido', grp: 'grp-apellido', msg: 'Ingresá tu apellido'  },
+            { id: 'f-tel',      grp: 'grp-tel',      msg: 'Ingresá tu teléfono'  },
+        ].forEach(({ id, grp }) => {
+            const el = document.getElementById(id);
+            const g  = document.getElementById(grp);
+            if (!el.value.trim()) {
+                g.classList.add('has-error'); ok = false;
+            } else {
+                g.classList.remove('has-error');
+            }
+        });
+        return ok;
+    }
+
+    // Quitar error al escribir
+    ['f-nombre','f-apellido','f-tel'].forEach(id => {
+        document.getElementById(id).addEventListener('input', function() {
+            this.closest('.f-group').classList.remove('has-error');
+        });
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!validate()) return;
+
+        const nombre   = document.getElementById('f-nombre').value.trim();
+        const apellido = document.getElementById('f-apellido').value.trim();
+        const tel      = document.getElementById('f-tel').value.trim();
+        const email    = document.getElementById('f-email').value.trim();
+        const msg      = document.getElementById('f-msg').value.trim();
+
+        const objetivos = [...document.querySelectorAll('#objetivos input:checked')]
+                          .map(c => '• ' + c.value).join('\n') || '• Sin especificar';
+
+        const plan  = document.querySelector('input[name="plan"]:checked')?.value  || 'No especificado';
+        const turno = document.querySelector('input[name="turno"]:checked')?.value || 'No especificado';
+
+        const wa = [
+            '🏋️ *NUEVA INSCRIPCIÓN — CORPUS GYM*',
+            '',
+            `👤 *Nombre:* ${nombre} ${apellido}`,
+            `📱 *Teléfono:* ${tel}`,
+            email ? `📧 *Email:* ${email}` : null,
+            '',
+            `🎯 *Objetivos:*\n${objetivos}`,
+            '',
+            `📋 *Plan de interés:* ${plan}`,
+            `🕐 *Turno preferido:* ${turno}`,
+            msg ? `\n💬 *Mensaje:* ${msg}` : null,
+        ].filter(l => l !== null).join('\n');
+
+        window.open('https://wa.me/5492901654494?text=' + encodeURIComponent(wa), '_blank');
+
+        // Mostrar éxito
+        form.style.display    = 'none';
+        success.style.display = 'block';
+    });
+
+})();
+</script>
+
+</body>
+</html>
