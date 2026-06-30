@@ -862,59 +862,208 @@
         .fade.on, .fade-l.on, .fade-r.on { opacity:1; transform:translate(0); }
 
         /* ─────────────────────────────────────────────
-           RESPONSIVE
+           RESPONSIVE — TABLET
         ───────────────────────────────────────────── */
         @media (max-width:1024px) {
-            .prog-grid      { grid-template-columns:repeat(2,1fr); }
-            .about-grid     { grid-template-columns:1fr; gap:3rem; }
-            .gallery        { height:360px; }
-            .form-wrap      { grid-template-columns:1fr; gap:3rem; }
+            .prog-grid  { grid-template-columns:repeat(2,1fr); }
+            .about-grid { grid-template-columns:1fr; gap:3rem; }
+            .gallery    { height:360px; }
+            .form-wrap  { grid-template-columns:1fr; gap:3rem; }
+            .price-card.hot { transform:scale(1.02); }
         }
 
+        /* ─────────────────────────────────────────────
+           RESPONSIVE — MOBILE
+           Estrategia: carousel horizontal para grids
+           con múltiples tarjetas → experiencia nativa
+        ───────────────────────────────────────────── */
         @media (max-width:768px) {
-            nav             { padding:0 1.4rem; }
-            .nav-links      { display:none; }
-            .burger         { display:flex; }
 
-            .hero           { padding:0 1.4rem 4rem; min-height:100svh; align-items:flex-end; }
-            .hero h1        { font-size:clamp(2.2rem,10vw,3rem); }
-            .hero p         { font-size:.9rem; max-width:100%; }
-            .hero-btns      { flex-direction:column; align-items:flex-start; gap:.75rem; }
-            .btn-p, .btn-o  { width:100%; justify-content:center; }
-            .scroll-hint    { display:none; }
+            /* Nav */
+            nav           { padding:0 1.2rem; height:62px; }
+            .nav-links    { display:none; }
+            .burger       { display:flex; }
+            .mob-menu     { top:62px; }
 
-            section         { padding:4rem 1.4rem; }
+            /* Hero */
+            .hero {
+                padding: 0 1.4rem 3.5rem;
+                min-height: 100dvh;
+                align-items: flex-end;
+            }
+            .hero h1 {
+                font-size: clamp(2rem, 11vw, 2.8rem);
+                line-height: 1;
+            }
+            .hero p {
+                font-size: .88rem;
+                max-width: 100%;
+                margin-bottom: 2rem;
+            }
+            .hero-btns { flex-direction:column; gap:.7rem; }
+            .btn-p, .btn-o {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+                font-size: .85rem;
+            }
+            .scroll-hint { display:none; }
 
-            .about-grid     { grid-template-columns:1fr; gap:2.5rem; }
-            .gallery        { grid-template-columns:1fr 1fr; grid-template-rows:auto; height:280px; }
-            .gallery .tall  { grid-row:span 1; }
-            .stats          { gap:1.5rem; }
-            .stat .n        { font-size:2.2rem; }
+            /* Secciones */
+            section { padding: 3.5rem 1.4rem; }
 
-            .prog-grid      { grid-template-columns:1fr; gap:1rem; }
-            .prog-head      { flex-direction:column; align-items:flex-start; }
+            /* Títulos */
+            .ttl { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+            .lbl { font-size:.62rem; }
 
-            .sched-grid     { grid-template-columns:1fr; gap:.9rem; }
+            /* About */
+            .about-grid { grid-template-columns:1fr; gap:2.2rem; }
+            .about-desc { font-size:.9rem; }
+            .gallery {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 180px 180px;
+                height: auto;
+                gap: .6rem;
+            }
+            .gallery .tall { grid-row: span 2; }
+            .gallery img   { border-radius:10px; }
+            .stats {
+                gap: 1.8rem;
+                padding: 1.2rem 0;
+                border-top: 1px solid rgba(255,255,255,.07);
+                border-bottom: 1px solid rgba(255,255,255,.07);
+                margin-top: 1.8rem;
+            }
+            .stat .n     { font-size:2.4rem; }
+            .stat .sl    { font-size:.62rem; }
+            .btn-oy      { width:100%; justify-content:center; text-align:center; margin-top:1.5rem; padding:.9rem 1rem; }
 
-            .form-wrap      { grid-template-columns:1fr; gap:2.5rem; }
-            .f-row          { grid-template-columns:1fr; }
-            .check-grid     { grid-template-columns:1fr; }
-            .radio-row      { flex-direction:column; gap:.6rem; }
+            /* Programas — carousel horizontal */
+            .prog-head { flex-direction:column; align-items:flex-start; gap:.8rem; }
+            .prog-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                gap: .9rem;
+                padding-bottom: 1rem;
+                /* Extend a los bordes de la pantalla */
+                margin-left: -1.4rem;
+                margin-right: -1.4rem;
+                padding-left: 1.4rem;
+                padding-right: 1.4rem;
+                /* Ocultar scrollbar */
+                scrollbar-width: none;
+            }
+            .prog-grid::-webkit-scrollbar { display:none; }
+            .prog-card {
+                flex: 0 0 78vw;
+                max-width: 300px;
+                scroll-snap-align: start;
+            }
+            /* Hint visual: se ve un trozo de la próxima card */
+            .prog-grid::after {
+                content: '';
+                flex: 0 0 1px;
+                padding-right: .4rem;
+            }
 
-            .price-grid     { grid-template-columns:1fr; gap:1rem; }
+            /* Horarios — carousel horizontal */
+            .sched-wrap {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                gap: .9rem;
+                margin-left: -1.4rem;
+                margin-right: -1.4rem;
+                padding-left: 1.4rem;
+                padding-right: 1.4rem;
+                padding-bottom: .8rem;
+                scrollbar-width: none;
+            }
+            .sched-wrap::-webkit-scrollbar { display:none; }
+            .sched-card {
+                flex: 0 0 72vw;
+                max-width: 280px;
+                scroll-snap-align: start;
+            }
+            .sched-time { font-size:1.6rem; }
+
+            /* Formulario */
+            .form-wrap  { grid-template-columns:1fr; gap:2rem; }
+            .form-card  { padding:1.6rem 1.2rem; border-radius:14px; }
+            .form-card h3 { font-size:.95rem; }
+            .f-row      { grid-template-columns:1fr; gap:.75rem; }
+            .f-input    { padding:.88rem 1rem; font-size:1rem; border-radius:10px; }
+            .check-grid { grid-template-columns:1fr; gap:.5rem; }
+            .check-item { padding:.75rem .9rem; }
+            .check-txt  { font-size:.88rem; }
+            .radio-row  { flex-direction:column; gap:.55rem; }
+            .radio-item { padding:.75rem 1.1rem; }
+            .radio-txt  { font-size:.85rem; }
+            .btn-submit { padding:1.1rem; font-size:.9rem; margin-top:1.2rem; }
+            .aside-items { gap:.6rem; }
+            .aside-items li { font-size:.85rem; }
+
+            /* Precios — carousel horizontal */
+            .price-hd .ttl { font-size:clamp(1.7rem,7vw,2.2rem); }
+            .price-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                gap: .9rem;
+                max-width: 100%;
+                margin-left: -1.4rem;
+                margin-right: -1.4rem;
+                padding-left: 1.4rem;
+                padding-right: 1.4rem;
+                padding-bottom: 1rem;
+                scrollbar-width: none;
+            }
+            .price-grid::-webkit-scrollbar { display:none; }
+            .price-card {
+                flex: 0 0 80vw;
+                max-width: 300px;
+                scroll-snap-align: start;
+            }
             .price-card.hot { transform:none; }
+            .plan-btn       { padding:.9rem; font-size:.82rem; }
 
-            footer          { padding:2rem 1.4rem; }
-            .footer-in      { flex-direction:column; align-items:flex-start; gap:1.2rem; }
+            /* Contacto */
+            .contact-btns { flex-direction:column; align-items:center; }
+            .btn-wa, .contact-btns .btn-o {
+                width: 100%;
+                max-width: 340px;
+                justify-content: center;
+            }
 
-            .wa-float       { width:52px; height:52px; bottom:20px; right:20px; }
-            .wa-float svg   { width:26px; height:26px; }
-            .wa-float .tip  { display:none; }
+            /* Footer */
+            footer    { padding:2rem 1.4rem; }
+            .footer-in { flex-direction:column; align-items:flex-start; gap:1.2rem; }
+            .foot-links { gap:1rem 1.5rem; }
+            .foot-copy  { font-size:.68rem; }
+
+            /* WhatsApp flotante */
+            .wa-float     { width:54px; height:54px; bottom:20px; right:16px; }
+            .wa-float svg { width:28px; height:28px; }
+            .wa-float .tip { display:none; }
+            /* Más separado del borde inferior para no tapar el gesto de home en iOS */
+            .wa-float { bottom: max(20px, env(safe-area-inset-bottom, 20px)); }
         }
 
+        /* Pantallas muy pequeñas (< 380px) */
         @media (max-width:380px) {
-            .hero h1  { font-size:2rem; }
-            .ttl      { font-size:1.75rem; }
+            .hero h1  { font-size:1.9rem; }
+            .ttl      { font-size:1.65rem; }
+            .prog-card, .sched-card, .price-card { flex-basis:86vw; }
+        }
+
+        /* Safe area iPhone con notch/Dynamic Island */
+        @supports (padding: max(0px)) {
+            .hero { padding-bottom: max(3.5rem, env(safe-area-inset-bottom)); }
         }
     </style>
 </head>
@@ -1008,7 +1157,7 @@
                         <div class="sl">Satisfacción</div>
                     </div>
                     <div class="stat">
-                        <div class="n">+3</div>
+                        <div class="n">+10</div>
                         <div class="sl">Años activos</div>
                     </div>
                     <div class="stat">
@@ -1045,12 +1194,11 @@
                 <p>Fuerza e hipertrofia con equipamiento profesional. Pesas libres, barras y mancuernas de todos los pesos.</p>
                 <a href="#inscripcion" class="prog-link">Inscribirme →</a>
             </div>
-            <div class="prog-card feat fade" style="transition-delay:.1s">
+            <div class="prog-card fade" style="transition-delay:.1s">
                 <div class="prog-icon">⚡</div>
                 <h3>Funcional</h3>
                 <p>Movimientos de alta intensidad que mejoran tu rendimiento real dentro y fuera del gym.</p>
                 <a href="#inscripcion" class="prog-link">Inscribirme →</a>
-                <img src="assets/foto2.jpg" alt="" class="prog-bg" aria-hidden="true">
             </div>
             <div class="prog-card fade" style="transition-delay:.15s">
                 <div class="prog-icon">💪</div>
