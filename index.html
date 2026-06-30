@@ -704,38 +704,52 @@
             transition: border-color .35s, transform .35s;
             position: relative;
         }
-        .price-card:not(.hot):hover { border-color:rgba(255,230,0,.4); transform:translateY(-6px); }
-        .price-card.hot { background:var(--y); border-color:var(--y); transform:scale(1.04); }
-        .price-card.hot * { color:#000 !important; }
+        .price-card:not(.hot):hover { border-color:rgba(255,230,0,.35); transform:translateY(-6px); }
+
+        /* Tarjeta destacada: glow amarillo, SIN fondo amarillo */
+        .price-card.hot {
+            border-color: var(--y);
+            border-width: 1.5px;
+            box-shadow: 0 0 0 1px rgba(255,230,0,.3), 0 8px 40px rgba(255,230,0,.14);
+            transform: scale(1.04);
+            background: #141400; /* levemente cálido pero oscuro */
+        }
 
         .badge {
             position:absolute; top:1.1rem; right:1.1rem;
-            background:#000; color:var(--y) !important;
-            font-size:.58rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
-            padding:.26rem .78rem; border-radius:50px;
+            background:var(--y); color:#000 !important;
+            font-size:.58rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
+            padding:.28rem .82rem; border-radius:50px;
         }
         .plan-name { font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; }
         .plan-sub  { font-size:.82rem; color:var(--muted); }
 
         .plan-btn {
             display:block; text-align:center;
-            background:#000; color:var(--y) !important;
-            padding:.82rem; border-radius:50px;
+            background:var(--y); color:#000 !important;
+            padding:.85rem; border-radius:50px;
             font-weight:800; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
-            margin-top:1.5rem; transition:opacity .25s;
+            margin-top:1.5rem; transition:opacity .25s, transform .2s;
         }
-        .plan-btn:hover { opacity:.82; }
-        .price-card:not(.hot) .plan-btn { background:var(--y); color:#000 !important; }
+        .plan-btn:hover { opacity:.85; transform:translateY(-1px); }
+
+        /* Card destacada: botón invertido (oscuro con texto amarillo) */
+        .price-card.hot .plan-btn {
+            background: rgba(255,230,0,.1);
+            color: var(--y) !important;
+            border: 1.5px solid var(--y);
+        }
+        .price-card.hot .plan-btn:hover { background:var(--y); color:#000 !important; }
 
         .perks { list-style:none; margin-top:1.5rem; }
         .perks li {
             font-size:.82rem; color:var(--muted);
-            padding:.38rem 0;
+            padding:.4rem 0;
             display:flex; align-items:center; gap:.5rem;
+            border-bottom: 1px solid rgba(255,255,255,.04);
         }
+        .perks li:last-child { border-bottom:none; }
         .perks li::before { content:'✓'; color:var(--y); font-weight:800; font-size:.68rem; flex-shrink:0; }
-        .price-card.hot .perks li { color:rgba(0,0,0,.65) !important; }
-        .price-card.hot .perks li::before { color:#000 !important; }
 
         /* ─────────────────────────────────────────────
            CONTACTO CTA
@@ -861,204 +875,270 @@
         }
         .fade.on, .fade-l.on, .fade-r.on { opacity:1; transform:translate(0); }
 
-        /* ─────────────────────────────────────────────
-           RESPONSIVE — TABLET
-        ───────────────────────────────────────────── */
+        /* ══════════════════════════════════════════════
+           TABLET  ≤ 1024px
+        ══════════════════════════════════════════════ */
         @media (max-width:1024px) {
-            .prog-grid  { grid-template-columns:repeat(2,1fr); }
-            .about-grid { grid-template-columns:1fr; gap:3rem; }
-            .gallery    { height:360px; }
-            .form-wrap  { grid-template-columns:1fr; gap:3rem; }
+            .prog-grid      { grid-template-columns:repeat(2,1fr); }
+            .about-grid     { grid-template-columns:1fr; gap:3rem; }
+            .gallery        { height:380px; }
+            .form-wrap      { grid-template-columns:1fr; gap:3rem; }
             .price-card.hot { transform:scale(1.02); }
         }
 
-        /* ─────────────────────────────────────────────
-           RESPONSIVE — MOBILE
-           Estrategia: carousel horizontal para grids
-           con múltiples tarjetas → experiencia nativa
-        ───────────────────────────────────────────── */
+        /* ══════════════════════════════════════════════
+           MOBILE  ≤ 768px
+        ══════════════════════════════════════════════ */
         @media (max-width:768px) {
 
-            /* Nav */
-            nav           { padding:0 1.2rem; height:62px; }
-            .nav-links    { display:none; }
-            .burger       { display:flex; }
-            .mob-menu     { top:62px; }
+            /* ── NAV ── */
+            nav        { padding:0 1.2rem; height:62px; }
+            .nav-links { display:none; }
+            .burger    { display:flex; }
+            .mob-menu  { top:62px; }
+            .mob-menu a { font-size:1.35rem; }
 
-            /* Hero */
+            /* ── HERO ── */
             .hero {
-                padding: 0 1.4rem 3.5rem;
-                min-height: 100dvh;
+                padding: 0 1.25rem;
+                padding-bottom: 4rem;
+                min-height: 100svh;         /* svh: más compatible que dvh en iOS */
                 align-items: flex-end;
             }
+            /* Asegura que el contenido no quede tapado por el nav */
+            .hero-content { padding-top:80px; }
             .hero h1 {
-                font-size: clamp(2rem, 11vw, 2.8rem);
-                line-height: 1;
+                font-size: clamp(1.95rem, 10.5vw, 2.7rem);
+                line-height: 1.02;
+                letter-spacing: -.02em;
+                margin-bottom: 1rem;
             }
             .hero p {
-                font-size: .88rem;
+                font-size: .9rem;
+                line-height: 1.7;
                 max-width: 100%;
-                margin-bottom: 2rem;
+                margin-bottom: 1.8rem;
+                color: #aaaaaa;
             }
-            .hero-btns { flex-direction:column; gap:.7rem; }
+            .hero-btns   { flex-direction:column; gap:.7rem; width:100%; }
             .btn-p, .btn-o {
                 width: 100%;
                 justify-content: center;
-                padding: 1rem;
-                font-size: .85rem;
+                padding: 1.05rem 1rem;
+                font-size: .88rem;
+                min-height: 52px;           /* touch target cómodo */
             }
             .scroll-hint { display:none; }
 
-            /* Secciones */
-            section { padding: 3.5rem 1.4rem; }
+            /* ── SECCIONES BASE ── */
+            section   { padding: 3.2rem 1.25rem; }
+            .ttl      { font-size: clamp(1.65rem, 7.5vw, 2.1rem); line-height:1.02; }
+            .lbl      { font-size:.62rem; letter-spacing:.32em; }
 
-            /* Títulos */
-            .ttl { font-size: clamp(1.7rem, 7vw, 2.2rem); }
-            .lbl { font-size:.62rem; }
+            /* ── ABOUT ── */
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .about-desc { font-size:.92rem; line-height:1.78; }
 
-            /* About */
-            .about-grid { grid-template-columns:1fr; gap:2.2rem; }
-            .about-desc { font-size:.9rem; }
+            /* Galería: col 1 → imagen tall (span 2 filas), col 2 → 2 imágenes */
             .gallery {
-                display: grid;
                 grid-template-columns: 1fr 1fr;
-                grid-template-rows: 180px 180px;
+                grid-template-rows: 150px 150px;
                 height: auto;
-                gap: .6rem;
+                gap: .55rem;
             }
             .gallery .tall { grid-row: span 2; }
-            .gallery img   { border-radius:10px; }
-            .stats {
-                gap: 1.8rem;
-                padding: 1.2rem 0;
-                border-top: 1px solid rgba(255,255,255,.07);
-                border-bottom: 1px solid rgba(255,255,255,.07);
-                margin-top: 1.8rem;
-            }
-            .stat .n     { font-size:2.4rem; }
-            .stat .sl    { font-size:.62rem; }
-            .btn-oy      { width:100%; justify-content:center; text-align:center; margin-top:1.5rem; padding:.9rem 1rem; }
+            .gallery img   { border-radius:9px; }
 
-            /* Programas — carousel horizontal */
-            .prog-head { flex-direction:column; align-items:flex-start; gap:.8rem; }
+            /* Stats: separadores y mejor legibilidad */
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0;
+                margin-top: 1.8rem;
+                border: 1px solid rgba(255,255,255,.07);
+                border-radius: 12px;
+                overflow: hidden;
+            }
+            .stat {
+                padding: 1.1rem .5rem;
+                text-align: center;
+                border-right: 1px solid rgba(255,255,255,.07);
+            }
+            .stat:last-child { border-right: none; }
+            .stat .n    { font-size:2rem; }
+            .stat .stars { font-size:.75rem; margin-bottom:.15rem; }
+            .stat .sl   { font-size:.58rem; letter-spacing:.12em; margin-top:.2rem; }
+
+            .btn-oy {
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-top: 1.5rem;
+                padding: 1rem;
+                min-height: 50px;
+            }
+
+            /* ── PROGRAMAS — carousel con scroll snap ── */
+            .prog-head { flex-direction:column; gap:.7rem; }
+            .prog-head .ttl { font-size:clamp(1.65rem,7.5vw,2.1rem); }
+
             .prog-grid {
                 display: flex;
                 overflow-x: auto;
                 scroll-snap-type: x mandatory;
                 -webkit-overflow-scrolling: touch;
-                gap: .9rem;
-                padding-bottom: 1rem;
-                /* Extend a los bordes de la pantalla */
-                margin-left: -1.4rem;
-                margin-right: -1.4rem;
-                padding-left: 1.4rem;
-                padding-right: 1.4rem;
-                /* Ocultar scrollbar */
+                gap: .85rem;
+                padding-bottom: .5rem;
+                margin: 0 -1.25rem;
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
                 scrollbar-width: none;
             }
             .prog-grid::-webkit-scrollbar { display:none; }
-            .prog-card {
-                flex: 0 0 78vw;
-                max-width: 300px;
-                scroll-snap-align: start;
-            }
-            /* Hint visual: se ve un trozo de la próxima card */
-            .prog-grid::after {
-                content: '';
-                flex: 0 0 1px;
-                padding-right: .4rem;
-            }
 
-            /* Horarios — carousel horizontal */
+            .prog-card {
+                flex: 0 0 80vw;
+                max-width: 290px;
+                scroll-snap-align: start;
+                /* La última card deja espacio a la derecha para el "peek" */
+            }
+            .prog-card:last-child { margin-right:.85rem; }
+
+            /* ── HORARIOS — carousel ── */
             .sched-wrap {
                 display: flex;
                 overflow-x: auto;
                 scroll-snap-type: x mandatory;
                 -webkit-overflow-scrolling: touch;
-                gap: .9rem;
-                margin-left: -1.4rem;
-                margin-right: -1.4rem;
-                padding-left: 1.4rem;
-                padding-right: 1.4rem;
-                padding-bottom: .8rem;
+                gap: .85rem;
+                margin: 2rem -1.25rem 0;
+                padding: 0 1.25rem .5rem;
                 scrollbar-width: none;
             }
             .sched-wrap::-webkit-scrollbar { display:none; }
+
             .sched-card {
                 flex: 0 0 72vw;
-                max-width: 280px;
+                max-width: 270px;
                 scroll-snap-align: start;
             }
-            .sched-time { font-size:1.6rem; }
+            .sched-card:last-child { margin-right:.85rem; }
+            .sched-time { font-size:1.55rem; }
+            .sched-desc { font-size:.78rem; }
 
-            /* Formulario */
-            .form-wrap  { grid-template-columns:1fr; gap:2rem; }
-            .form-card  { padding:1.6rem 1.2rem; border-radius:14px; }
-            .form-card h3 { font-size:.95rem; }
-            .f-row      { grid-template-columns:1fr; gap:.75rem; }
-            .f-input    { padding:.88rem 1rem; font-size:1rem; border-radius:10px; }
-            .check-grid { grid-template-columns:1fr; gap:.5rem; }
-            .check-item { padding:.75rem .9rem; }
-            .check-txt  { font-size:.88rem; }
-            .radio-row  { flex-direction:column; gap:.55rem; }
-            .radio-item { padding:.75rem 1.1rem; }
-            .radio-txt  { font-size:.85rem; }
-            .btn-submit { padding:1.1rem; font-size:.9rem; margin-top:1.2rem; }
-            .aside-items { gap:.6rem; }
+            /* ── FORMULARIO ── */
+            .form-aside .aside-desc { font-size:.9rem; }
+            .aside-items { gap:.55rem; }
             .aside-items li { font-size:.85rem; }
+            .aside-items .ic { width:30px; height:30px; font-size:.9rem; }
 
-            /* Precios — carousel horizontal */
-            .price-hd .ttl { font-size:clamp(1.7rem,7vw,2.2rem); }
+            .form-wrap  { gap:1.8rem; }
+            .form-card  { padding:1.5rem 1.1rem; border-radius:14px; }
+            .form-card h3 { font-size:.92rem; margin-bottom:1.4rem; }
+
+            .f-row   { grid-template-columns:1fr; gap:.7rem; }
+            .f-group { margin-bottom:.8rem; }
+            .f-label { font-size:.62rem; letter-spacing:.15em; }
+            /* font-size:16px en inputs → evita que iOS haga zoom automático */
+            .f-input {
+                font-size: 16px;
+                padding: .9rem 1rem;
+                border-radius: 10px;
+            }
+            textarea.f-input { min-height:80px; }
+
+            .check-grid { grid-template-columns:1fr; gap:.45rem; }
+            .check-item { padding:.78rem .9rem; border-radius:9px; }
+            .check-box  { width:20px; height:20px; border-radius:6px; flex-shrink:0; }
+            .check-txt  { font-size:.9rem; }
+
+            .radio-row  { flex-direction:column; gap:.5rem; }
+            .radio-item { padding:.78rem 1.1rem; border-radius:50px; min-height:48px; }
+            .radio-txt  { font-size:.88rem; }
+
+            .btn-submit {
+                padding: 1.1rem;
+                font-size: .92rem;
+                margin-top: 1.2rem;
+                min-height: 54px;
+                border-radius: 50px;
+            }
+
+            /* ── PRECIOS — carousel ── */
+            .price-hd { margin-bottom:2rem; }
+
             .price-grid {
                 display: flex;
                 overflow-x: auto;
                 scroll-snap-type: x mandatory;
                 -webkit-overflow-scrolling: touch;
-                gap: .9rem;
+                gap: .85rem;
                 max-width: 100%;
-                margin-left: -1.4rem;
-                margin-right: -1.4rem;
-                padding-left: 1.4rem;
-                padding-right: 1.4rem;
-                padding-bottom: 1rem;
+                margin: 0 -1.25rem;
+                padding: 0 1.25rem 1rem;
                 scrollbar-width: none;
             }
             .price-grid::-webkit-scrollbar { display:none; }
+
             .price-card {
-                flex: 0 0 80vw;
+                flex: 0 0 82vw;
                 max-width: 300px;
                 scroll-snap-align: start;
+                padding: 1.8rem 1.4rem;
             }
-            .price-card.hot { transform:none; }
-            .plan-btn       { padding:.9rem; font-size:.82rem; }
+            .price-card:last-child { margin-right:.85rem; }
+            .price-card.hot   { transform:none; box-shadow:0 0 0 1.5px var(--y), 0 6px 28px rgba(255,230,0,.15); }
+            .plan-btn { padding:.88rem; font-size:.84rem; min-height:48px; }
+            .badge    { font-size:.55rem; padding:.24rem .7rem; }
 
-            /* Contacto */
-            .contact-btns { flex-direction:column; align-items:center; }
+            /* ── CONTACTO ── */
+            .contact-sub { font-size:.88rem; }
+            .contact-btns { flex-direction:column; align-items:stretch; gap:.7rem; }
             .btn-wa, .contact-btns .btn-o {
                 width: 100%;
-                max-width: 340px;
                 justify-content: center;
+                min-height: 52px;
             }
 
-            /* Footer */
-            footer    { padding:2rem 1.4rem; }
-            .footer-in { flex-direction:column; align-items:flex-start; gap:1.2rem; }
-            .foot-links { gap:1rem 1.5rem; }
-            .foot-copy  { font-size:.68rem; }
+            /* ── FOOTER ── */
+            footer     { padding:1.8rem 1.25rem; }
+            .footer-in { flex-direction:column; align-items:flex-start; gap:1.1rem; }
+            .foot-links {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: .7rem 1.5rem;
+            }
+            .foot-links a { font-size:.8rem; }
+            .foot-copy    { font-size:.68rem; opacity:.5; }
 
-            /* WhatsApp flotante */
-            .wa-float     { width:54px; height:54px; bottom:20px; right:16px; }
-            .wa-float svg { width:28px; height:28px; }
+            /* ── WHATSAPP FLOTANTE ── */
+            .wa-float     { width:52px; height:52px; right:16px; }
+            .wa-float svg { width:27px; height:27px; }
             .wa-float .tip { display:none; }
-            /* Más separado del borde inferior para no tapar el gesto de home en iOS */
-            .wa-float { bottom: max(20px, env(safe-area-inset-bottom, 20px)); }
+            /* Respeta el gesto de home en iOS */
+            .wa-float {
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            }
         }
 
-        /* Pantallas muy pequeñas (< 380px) */
+        /* ══════════════════════════════════════════════
+           PANTALLAS MUY PEQUEÑAS  ≤ 380px
+        ══════════════════════════════════════════════ */
         @media (max-width:380px) {
-            .hero h1  { font-size:1.9rem; }
-            .ttl      { font-size:1.65rem; }
-            .prog-card, .sched-card, .price-card { flex-basis:86vw; }
+            .hero h1                         { font-size:1.85rem; }
+            .ttl                             { font-size:1.6rem; }
+            .prog-card, .sched-card, .price-card { flex-basis:88vw; }
+            .stat .n                         { font-size:1.8rem; }
+        }
+
+        /* ══════════════════════════════════════════════
+           SAFE AREA — iPhone con notch / Dynamic Island
+        ══════════════════════════════════════════════ */
+        @supports (padding: env(safe-area-inset-bottom)) {
+            .hero { padding-bottom: max(4rem, calc(env(safe-area-inset-bottom) + 2rem)); }
         }
 
         /* Safe area iPhone con notch/Dynamic Island */
@@ -1273,7 +1353,7 @@
                     </li>
                     <li>
                         <span class="ic">📞</span>
-                        WhatsApp: +54 9 2901 654494
+                        <span style="white-space:nowrap">+54 9 2901-654494</span>
                     </li>
                 </ul>
             </div>
